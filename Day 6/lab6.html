@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Registration Form</h2>
+
+    <form id="myForm">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <div id="nameError" class="error"></div>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <div id="emailError" class="error"></div>
+
+        <label>Age:</label>
+        <input type="number" id="age" readonly>
+        <div id="ageError" class="error"></div>
+
+        <label>Mobile Number:</label>
+        <input type="text" id="mobile">
+        <div id="mobileError" class="error"></div>
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+        <div id="dobError" class="error"></div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+    // Get form elements
+    const form = document.getElementById("myForm");
+
+    // Set maximum DOB to today's date
+    document.getElementById("dob").max =
+        new Date().toISOString().split("T")[0];
+
+    // Calculate age using Date object
+    function calculateAge(dob) {
+
+        let today = new Date();
+
+        let birthDate = new Date(dob + "T00:00:00");
+
+        let age = today.getFullYear() -
+                  birthDate.getFullYear();
+
+        let month = today.getMonth() -
+                    birthDate.getMonth();
+
+        if (month < 0 ||
+            (month === 0 &&
+             today.getDate() < birthDate.getDate())) {
+
+            age--;
+        }
+
+        return age;
+    }
+
+    // Update age when DOB changes
+    document.getElementById("dob").addEventListener(
+        "change", function() {
+
+            let dob = this.value;
+
+            if (dob !== "") {
+                document.getElementById("age").value =
+                    calculateAge(dob);
+            }
+        }
+    );
+
+    // Name validation
+    function validateName(name) {
+
+        let pattern = /^[A-Za-z ]+$/;
+
+        return pattern.test(name.trim());
+    }
+
+    // Email validation
+    function validateEmail(email) {
+
+        let pattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        return pattern.test(email);
+    }
+
+    // Age validation
+    function validateAge(age) {
+
+        return Number.isInteger(Number(age)) &&
+               Number(age) >= 1 &&
+               Number(age) <= 120;
+    }
+
+    // Mobile validation
+    function validateMobile(mobile) {
+
+        let pattern = /^[0-9]{10}$/;
+
+        return pattern.test(mobile);
+    }
+
+    // DOB validation
+    function validateDOB(dob) {
+
+        if (dob === "") {
+            return false;
+        }
+
+        let birthDate = new Date(dob + "T00:00:00");
+        let today = new Date();
+
+        return !isNaN(birthDate.getTime()) &&
+               birthDate <= today;
+    }
+
+    // Form submission
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        // Get input values
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let age = document.getElementById("age").value;
+        let mobile = document.getElementById("mobile").value.trim();
+        let dob = document.getElementById("dob").value;
+
+        // Clear previous errors
+        document.querySelectorAll(".error").forEach(
+            function(element) {
+                element.innerHTML = "";
+            }
+        );
+
+        document.getElementById("result").innerHTML = "";
+
+        let valid = true;
+
+        // Validate name
+        if (name === "") {
+            document.getElementById("nameError").innerHTML =
+                "Name is required";
+            valid = false;
+        }
+        else if (!validateName(name)) {
+            document.getElementById("nameError").innerHTML =
+                "Enter a valid name";
+            valid = false;
+        }
+
+        // Validate email
+        if (!validateEmail(email)) {
+            document.getElementById("emailError").innerHTML =
+                "Enter a valid email";
+            valid = false;
+        }
+
+        // Validate DOB
+        if (!validateDOB(dob)) {
+            document.getElementById("dobError").innerHTML =
+                "Enter a valid date of birth";
+            valid = false;
+        }
+
+        // Validate age
+        if (!validateAge(age)) {
+            document.getElementById("ageError").innerHTML =
+                "Invalid age";
+            valid = false;
+        }
+        else if (validateDOB(dob) &&
+                 Number(age) !== calculateAge(dob)) {
+            document.getElementById("ageError").innerHTML =
+                "Age does not match date of birth";
+            valid = false;
+        }
+
+        // Validate mobile
+        if (!validateMobile(mobile)) {
+            document.getElementById("mobileError").innerHTML =
+                "Mobile number must contain 10 digits";
+            valid = false;
+        }
+
+        // Stop submission if validation fails
+        if (!valid) {
+            return;
+        }
+
+        // Create JavaScript object
+        let user = {
+            name: name,
+            email: email,
+            age: Number(age),
+            mobile: mobile,
+            dob: dob
+        };
+
+        // Display successful result
+        document.getElementById("result").innerHTML =
+            "<h3>Registration Successful!</h3>" +
+            "<p>Name: " + user.name + "</p>" +
+            "<p>Email: " + user.email + "</p>" +
+            "<p>Age: " + user.age + "</p>" +
+            "<p>Mobile: " + user.mobile + "</p>" +
+            "<p>Date of Birth: " + user.dob + "</p>";
+
+        console.log(user);
+
+    });
+
+</script>
+
+</body>
+</html>

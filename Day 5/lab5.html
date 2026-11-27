@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        h1 {
+            color: #1d3557;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 8px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background: #e8f5e9;
+            color: #166534;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            background: #fee2e2 !important;
+            color: #b91c1c !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Arithmetic Calculator</h1>
+        <p>
+            Perform addition, subtraction, multiplication,
+            and division using JavaScript.
+        </p>
+
+        <button onclick="calculate()">Start Calculator</button>
+        <button onclick="clearResult()">Clear</button>
+
+        <div id="result">
+            Your result will appear here.
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let num1, num2, operation, result;
+
+            while (true) {
+                // Accept the first number
+                let input1 = prompt("Enter the first number:");
+
+                if (input1 === null) {
+                    showMessage("Operation cancelled.", true);
+                    return;
+                }
+
+                if (input1.trim() === "" ||
+                    !Number.isFinite(Number(input1))) {
+                    alert("Invalid input! Enter a valid first number.");
+                    continue;
+                }
+
+                num1 = Number(input1);
+                break;
+            }
+
+            while (true) {
+                // Accept the second number
+                let input2 = prompt("Enter the second number:");
+
+                if (input2 === null) {
+                    showMessage("Operation cancelled.", true);
+                    return;
+                }
+
+                if (input2.trim() === "" ||
+                    !Number.isFinite(Number(input2))) {
+                    alert("Invalid input! Enter a valid second number.");
+                    continue;
+                }
+
+                num2 = Number(input2);
+                break;
+            }
+
+            while (true) {
+                // Select the arithmetic operation
+                operation = prompt(
+                    "Choose an operation:\n" +
+                    "1. Addition (+)\n" +
+                    "2. Subtraction (-)\n" +
+                    "3. Multiplication (*)\n" +
+                    "4. Division (/)\n\n" +
+                    "Enter 1, 2, 3, or 4:"
+                );
+
+                if (operation === null) {
+                    showMessage("Operation cancelled.", true);
+                    return;
+                }
+
+                operation = operation.trim();
+
+                if (["1", "2", "3", "4"].includes(operation)) {
+                    break;
+                }
+
+                alert("Invalid operation! Choose 1, 2, 3, or 4.");
+            }
+
+            // Perform the selected operation
+            switch (operation) {
+                case "1":
+                    result = num1 + num2;
+                    operation = "+";
+                    break;
+
+                case "2":
+                    result = num1 - num2;
+                    operation = "-";
+                    break;
+
+                case "3":
+                    result = num1 * num2;
+                    operation = "*";
+                    break;
+
+                case "4":
+                    if (num2 === 0) {
+                        showMessage(
+                            "Error: Division by zero is not allowed.",
+                            true
+                        );
+                        alert("Error: Cannot divide by zero!");
+                        return;
+                    }
+
+                    result = num1 / num2;
+                    operation = "/";
+                    break;
+            }
+
+            // Check that the result is finite
+            if (!Number.isFinite(result)) {
+                showMessage("Error: Result is too large.", true);
+                alert("Error: The result is not a finite number.");
+                return;
+            }
+
+            // Display the result
+            let message =
+                num1 + " " + operation + " " + num2 + " = " + result;
+
+            alert("Result: " + message);
+            showMessage(message, false);
+
+            // Ask whether the user wants to close the calculator
+            let closeProgram = confirm(
+                "Do you want to close the calculator?"
+            );
+
+            if (closeProgram) {
+                alert("Calculator closed. Thank you!");
+            } else {
+                alert("You can start another calculation.");
+            }
+        }
+
+        function showMessage(message, isError) {
+            const resultBox = document.getElementById("result");
+            resultBox.textContent = message;
+            resultBox.classList.toggle("error", isError);
+        }
+
+        function clearResult() {
+            const resultBox = document.getElementById("result");
+            resultBox.textContent = "Your result will appear here.";
+            resultBox.classList.remove("error");
+        }
+    </script>
+</body>
+</html>

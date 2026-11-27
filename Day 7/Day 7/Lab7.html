@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Seat Reservation System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: #064b91;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        .train-info {
+            background: #eef3fb;
+            padding: 18px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #10234d;
+            margin-bottom: 25px;
+        }
+
+        .booking-area {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 25px;
+        }
+
+        /* Seat container */
+
+        #seat-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            padding: 20px;
+            border: 2px solid #d1dced;
+            border-radius: 12px;
+        }
+
+        .seat {
+            height: 65px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* Available seat */
+
+        .available {
+            background-color: #159b32;
+        }
+
+        .available:hover {
+            background-color: #087b24;
+            transform: scale(1.05);
+        }
+
+        /* Selected seat */
+
+        .selected {
+            background-color: #1261d4;
+        }
+
+        /* Booked seat */
+
+        .booked {
+            background-color: #d9362b;
+            cursor: not-allowed;
+        }
+
+        /* Right side information */
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .legend, .summary {
+            padding: 22px;
+            border: 2px solid #d1dced;
+            border-radius: 12px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-box {
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+        }
+
+        .green {
+            background: #159b32;
+        }
+
+        .blue {
+            background: #1261d4;
+        }
+
+        .red {
+            background: #d9362b;
+        }
+
+        .summary p {
+            font-size: 19px;
+            margin: 15px 0;
+        }
+
+        #total {
+            background: #d9f7dc;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        #total-amount {
+            color: #087b24;
+        }
+
+        .confirm-btn {
+            background: #0754a8;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .confirm-btn:hover {
+            background: #063e7d;
+        }
+
+        #message {
+            margin-top: 25px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 19px;
+            font-weight: bold;
+            display: none;
+        }
+
+        @media (max-width: 750px) {
+            .booking-area {
+                grid-template-columns: 1fr;
+            }
+
+            #seat-container {
+                gap: 8px;
+                padding: 10px;
+            }
+
+            .seat {
+                height: 50px;
+                font-size: 16px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🚆 Railway Seat Reservation System</h1>
+    </header>
+
+    <div class="train-info">
+        <span><b>Train:</b> Rajdhani Express (12301)</span>
+        <span><b>From:</b> New Delhi (NDLS)</span>
+        <span><b>To:</b> Lucknow (LKO)</span>
+        <span><b>Date:</b> 20 Dec 2026</span>
+    </div>
+
+    <h2>Select Your Seats</h2>
+
+    <div class="booking-area">
+
+        <!-- Seat container -->
+
+        <div id="seat-container"></div>
+
+        <!-- Right panel -->
+
+        <div class="right-panel">
+
+            <div class="legend">
+
+                <div class="legend-item">
+                    <div class="color-box green"></div>
+                    Available
+                </div>
+
+                <div class="legend-item">
+                    <div class="color-box blue"></div>
+                    Selected
+                </div>
+
+                <div class="legend-item">
+                    <div class="color-box red"></div>
+                    Booked
+                </div>
+
+            </div>
+
+            <div class="summary">
+
+                <p>
+                    🪑 Selected Seats:
+                    <b id="seat-count">0</b>
+                </p>
+
+                <p>
+                    ₹ Fare per Seat:
+                    <b>₹200</b>
+                </p>
+
+                <p id="total">
+                    Total Amount:
+                    ₹<span id="total-amount">0</span>
+                </p>
+
+            </div>
+
+            <button class="confirm-btn" onclick="confirmBooking()">
+                ✓ Confirm Booking
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+    // Step 1: Get HTML elements
+
+    const seatContainer =
+        document.getElementById("seat-container");
+
+    const seatCount =
+        document.getElementById("seat-count");
+
+    const totalAmount =
+        document.getElementById("total-amount");
+
+    const message =
+        document.getElementById("message");
+
+
+    // Step 2: Define variables
+
+    const totalSeats = 30;
+    const fare = 200;
+    const maxSelection = 5;
+
+    const bookedSeats = [3, 8, 15];
+
+    // Initial selection to match the example screenshot
+
+    let selectedSeats = [5, 14, 21, 28];
+
+
+    // Step 3: Generate 30 seat buttons
+
+    for (let i = 1; i <= totalSeats; i++) {
+
+        const seat = document.createElement("button");
+
+        seat.innerText = i;
+        seat.classList.add("seat");
+
+        seat.id = "seat-" + i;
+
+        if (bookedSeats.includes(i)) {
+
+            seat.classList.add("booked");
+            seat.disabled = true;
+
+        }
+
+        else if (selectedSeats.includes(i)) {
+
+            seat.classList.add("selected");
+
+        }
+
+        else {
+
+            seat.classList.add("available");
+
+        }
+
+        seat.addEventListener("click", function() {
+            toggleSeat(i);
+        });
+
+        seatContainer.appendChild(seat);
+
+    }
+
+
+    // Step 4: Select or deselect seats
+
+    function toggleSeat(seatNumber) {
+
+        if (bookedSeats.includes(seatNumber)) {
+            return;
+        }
+
+        if (selectedSeats.includes(seatNumber)) {
+
+            selectedSeats = selectedSeats.filter(
+                seat => seat !== seatNumber
+            );
+
+        }
+
+        else {
+
+            if (selectedSeats.length >= maxSelection) {
+
+                alert("You can select a maximum of 5 seats!");
+
+                return;
+            }
+
+            selectedSeats.push(seatNumber);
+
+        }
+
+        updateBooking();
+
+    }
+
+
+    // Step 5: Update seats and fare
+
+    function updateBooking() {
+
+        for (let i = 1; i <= totalSeats; i++) {
+
+            const seat = document.getElementById("seat-" + i);
+
+            seat.className = "seat";
+
+            if (bookedSeats.includes(i)) {
+
+                seat.classList.add("booked");
+
+            }
+
+            else if (selectedSeats.includes(i)) {
+
+                seat.classList.add("selected");
+
+            }
+
+            else {
+
+                seat.classList.add("available");
+
+            }
+
+        }
+
+        // Update selected seat count
+
+        seatCount.innerText = selectedSeats.length;
+
+        // Calculate total amount
+
+        const total = selectedSeats.length * fare;
+
+        totalAmount.innerText = total;
+
+        // Display confirmation message
+
+        if (selectedSeats.length > 0) {
+
+            message.style.display = "block";
+            message.style.backgroundColor = "#d9f7dc";
+            message.style.color = "#087b24";
+
+            message.innerText =
+                "Seats " + selectedSeats.join(", ") +
+                " selected successfully!";
+
+        }
+
+        else {
+
+            message.style.display = "none";
+
+        }
+
+    }
+
+
+    // Step 6: Confirm booking
+
+    function confirmBooking() {
+
+        if (selectedSeats.length === 0) {
+
+            alert("Please select at least one seat!");
+
+            return;
+
+        }
+
+        alert(
+            "Booking Confirmed!\n" +
+            "Seats: " + selectedSeats.join(", ") +
+            "\nTotal Amount: ₹" +
+            (selectedSeats.length * fare)
+        );
+
+    }
+
+
+    // Step 7: Display initial selection
+
+    updateBooking();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+</head>
+<body>
+
+<script>
+    // Accept student's name
+    let name = prompt("Enter student's name:");
+
+    let total = 0;
+    let marks = [];
+
+    // Accept marks of 5 subjects
+    for (let i = 0; i < 5; i++) {
+        marks[i] = Number(prompt("Enter marks for subject " + (i + 1) + ":"));
+        total = total + marks[i];
+    }
+
+    // Calculate percentage
+    let percentage = total / 5;
+
+    // Assign grade using if-else
+    let grade;
+
+    if (percentage >= 90) {
+        grade = "A";
+    } else if (percentage >= 75) {
+        grade = "B";
+    } else if (percentage >= 60) {
+        grade = "C";
+    } else if (percentage >= 50) {
+        grade = "D";
+    } else {
+        grade = "Fail";
+    }
+
+    // Check pass/fail status
+    let status;
+
+    if (percentage >= 50) {
+        status = "Pass";
+    } else {
+        status = "Fail";
+    }
+
+    // Display result
+    document.write("<h2>Student Result</h2>");
+    document.write("Student Name: " + name + "<br>");
+
+    for (let i = 0; i < 5; i++) {
+        document.write("Subject " + (i + 1) + " Marks: " + marks[i] + "<br>");
+    }
+
+    document.write("Total Marks: " + total + " / 500<br>");
+    document.write("Percentage: " + percentage + "%<br>");
+    document.write("Grade: " + grade + "<br>");
+    document.write("Status: " + status);
+
+</script>
+
+</body>
+</html>

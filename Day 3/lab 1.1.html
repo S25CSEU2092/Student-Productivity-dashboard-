@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ABC College - Admissions</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="lab 1.1.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo-section">
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <div>
+            <h1>ABC College</h1>
+            <p>Learn Today, Lead Tomorrow</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#" class="active">Admissions</a>
+        <a href="#">Academics</a>
+        <a href="#">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h2>Admissions Open</h2>
+
+        <h3>Build Your Future with Us</h3>
+
+        <p>
+            Quality Education
+            <span>|</span>
+            Modern Infrastructure
+            <span>|</span>
+            Bright Career Opportunities
+        </p>
+    </div>
+
+</section>
+
+
+<!-- ================= ADMISSION FORM ================= -->
+
+<section class="form-container">
+
+    <!-- Form Heading -->
+
+    <div class="form-header">
+
+        <div class="form-title">
+
+            <i class="fa-solid fa-file-pen"></i>
+
+            <div>
+                <h2>Student Admission Form</h2>
+                <p>Fill in your details to apply for admission</p>
+            </div>
+
+        </div>
+
+        <div class="quote">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <em>"A Better Tomorrow<br>Starts Here"</em>
+        </div>
+
+    </div>
+
+
+    <form id="admissionForm">
+
+        <div class="form-grid">
+
+            <!-- ================= LEFT COLUMN ================= -->
+
+            <div class="left-column">
+
+                <!-- Full Name -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-user"></i>
+                        <span>Full Name <b>*</b></span>
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email Address <b>*</b></span>
+                    </label>
+
+                    <input
+                        type="email"
+                        placeholder="Enter a valid email address"
+                        required>
+
+                </div>
+
+
+                <!-- Mobile -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Mobile Number <b>*</b></span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        placeholder="Enter 10 digit mobile number"
+                        maxlength="10"
+                        required>
+
+                    <small>(e.g. 9876543210)</small>
+
+                </div>
+
+
+                <!-- Address -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-house"></i>
+                        <span>Address <b>*</b></span>
+                    </label>
+
+                    <textarea
+                        placeholder="Enter your complete address"
+                        required></textarea>
+
+                </div>
+
+
+                <!-- Photograph -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-image"></i>
+                        <span>Upload Photograph <b>*</b></span>
+                    </label>
+
+                    <input
+                        type="file"
+                        accept=".jpg,.jpeg,.png"
+                        required>
+
+                    <small>(Only JPG/PNG, max size 2MB)</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= RIGHT COLUMN ================= -->
+
+            <div class="right-column">
+
+                <!-- Date of Birth -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Date of Birth <b>*</b></span>
+                    </label>
+
+                    <input
+                        type="date"
+                        required>
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-user"></i>
+                        <span>Gender <b>*</b></span>
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input type="radio" name="gender" value="Male" required>
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender" value="Female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender" value="Other">
+                            Other
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Course -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Course Applied For <b>*</b></span>
+                    </label>
+
+                    <select required>
+
+                        <option value="">
+                            -- Select Course --
+                        </option>
+
+                        <option>B.Tech Computer Science</option>
+                        <option>B.Tech Electronics</option>
+                        <option>B.Tech Mechanical</option>
+                        <option>BBA</option>
+                        <option>BCA</option>
+                        <option>MBA</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Qualification -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Academic Qualification <b>*</b></span>
+                    </label>
+
+                    <select required>
+
+                        <option value="">
+                            -- Select Qualification --
+                        </option>
+
+                        <option>10th</option>
+                        <option>12th</option>
+                        <option>Diploma</option>
+                        <option>Graduation</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Hobbies -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Hobbies / Interests</span>
+                    </label>
+
+                    <div class="hobbies">
+
+                        <label>
+                            <input type="checkbox">
+                            Reading
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            Coding
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            Sports
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            Travelling
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            Travelling
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Additional Information -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Additional Information</span>
+                    </label>
+
+                    <textarea
+                        placeholder="Any other information (optional)">
+                    </textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= TERMS ================= -->
+
+        <div class="terms">
+
+            <label>
+
+                <input type="checkbox" required>
+
+                I agree to the
+                <a href="#">terms and conditions</a>
+
+                <b>*</b>
+
+            </label>
+
+        </div>
+
+
+        <!-- ================= BUTTONS ================= -->
+
+        <div class="buttons">
+
+            <button type="submit" class="submit-btn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit
+
+            </button>
+
+
+            <button type="reset" class="reset-btn">
+
+                <i class="fa-solid fa-rotate"></i>
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <h3>Qualified Faculty</h3>
+
+        <p>Learn from the Best</p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i class="fa-solid fa-users"></i>
+
+        <h3>Modern Infrastructure</h3>
+
+        <p>State-of-the-art Facilities</p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i class="fa-solid fa-briefcase"></i>
+
+        <h3>Placement Support</h3>
+
+        <p>Your Career Our Priority</p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i class="fa-solid fa-trophy"></i>
+
+        <h3>Bright Future</h3>
+
+        <p>Achieve Your Dreams</p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2025 ABC College. All Rights Reserved.
+        <span>|</span>
+        Follow us:
+    </p>
+
+    <div class="social-icons">
+
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin"></i>
+        <i class="fa-brands fa-youtube"></i>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+// Parent Class
+class Vehicle {
+
+    // Properties with access modifiers
+    public vehicleId: number;
+    public brand: string;
+    protected rentalRate: number;
+
+    // Constructor
+    constructor(vehicleId: number, brand: string, rentalRate: number) {
+
+        this.vehicleId = vehicleId;
+        this.brand = brand;
+        this.rentalRate = rentalRate;
+
+    }
+
+    // Method to calculate rent
+    calculateRent(days: number): number {
+
+        return this.rentalRate * days;
+
+    }
+
+    // Display vehicle details
+    displayDetails(days: number): void {
+
+        console.log("Vehicle ID: " + this.vehicleId);
+        console.log("Brand: " + this.brand);
+        console.log("Rental Duration: " + days + " days");
+        console.log("Total Rent: Rs. " + this.calculateRent(days));
+
+    }
+
+}
+
+
+// Child Class
+class Car extends Vehicle {
+
+    public numberOfSeats: number;
+
+    // Constructor
+    constructor(
+        vehicleId: number,
+        brand: string,
+        rentalRate: number,
+        numberOfSeats: number
+    ) {
+
+        super(vehicleId, brand, rentalRate);
+
+        this.numberOfSeats = numberOfSeats;
+
+    }
+
+    // Method Overriding
+    calculateRent(days: number): number {
+
+        let total = this.rentalRate * days;
+
+        // Apply 10% discount if rental exceeds 5 days
+        if (days > 5) {
+
+            total = total - (total * 10 / 100);
+
+        }
+
+        return total;
+
+    }
+
+    // Display car details
+    displayCarDetails(days: number): void {
+
+        console.log("Vehicle ID: " + this.vehicleId);
+        console.log("Brand: " + this.brand);
+        console.log("Number of Seats: " + this.numberOfSeats);
+        console.log("Rental Duration: " + days + " days");
+        console.log("Final Rent: Rs. " + this.calculateRent(days));
+
+    }
+
+}
+
+
+// Creating Vehicle object
+
+const vehicle1 = new Vehicle(101, "Honda", 1000);
+
+console.log("----- VEHICLE DETAILS -----");
+
+vehicle1.displayDetails(4);
+
+
+// Creating Car object
+
+const car1 = new Car(102, "Toyota", 2000, 5);
+
+console.log("\n----- CAR DETAILS -----");
+
+car1.displayCarDetails(7);

@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyFlow | Student Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-mark">S</span>
+            <div>
+                <strong>StudyFlow</strong>
+                <small>Student workspace</small>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="#dashboard">▦ Dashboard</a>
+            <a href="#today">✓ Today's Goals</a>
+            <a href="#weekly">▤ Weekly Goals</a>
+            <a href="#study">◷ Study Hours</a>
+            <a href="#gate">⌁ GATE Tracker</a>
+            <a href="#assignments">▣ Assignments</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Small steps add up.</strong>
+            <p>Stay consistent and make today count.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="main" id="dashboard">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+
+                <h1>Student Productivity Dashboard</h1>
+
+                <p class="muted">
+                    Plan your work, focus on what matters,
+                    and track your progress.
+                </p>
+            </div>
+
+            <div class="date-chip" id="todayDate"></div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-panel">
+
+            <div>
+                <p class="eyebrow light">DAILY CHECK-IN</p>
+
+                <h2>Make today productive.</h2>
+
+                <p>
+                    One task, one session,
+                    one step closer to your goals.
+                </p>
+            </div>
+
+            <div class="welcome-stat">
+                <span id="overallPercent">0%</span>
+                <small>Overall completion</small>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-icon blue">✓</span>
+
+                <div>
+                    <p>Tasks completed</p>
+                    <strong id="completedCount">0</strong>
+                    <small id="taskTotalLabel">of 0 tasks</small>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <span class="stat-icon purple">◷</span>
+
+                <div>
+                    <p>Study time today</p>
+                    <strong id="todayHours">0.0h</strong>
+                    <small>Logged study hours</small>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <span class="stat-icon orange">▣</span>
+
+                <div>
+                    <p>Upcoming assignments</p>
+                    <strong id="upcomingCount">0</strong>
+                    <small>Due in the next 7 days</small>
+                </div>
+            </article>
+
+
+            <article class="stat-card">
+                <span class="stat-icon green">⌁</span>
+
+                <div>
+                    <p>GATE topics completed</p>
+                    <strong id="gateCount">0</strong>
+                    <small id="gateTotalLabel">of 0 topics</small>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- Progress Overview -->
+        <section class="panel progress-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR PERFORMANCE</p>
+                    <h2>Progress overview</h2>
+                </div>
+
+                <span class="pill" id="progressMessage">
+                    Let's get started
+                </span>
+
+            </div>
+
+
+            <div class="progress-layout">
+
+                <div class="progress-ring" id="progressRing">
+
+                    <div>
+                        <strong id="ringPercent">0%</strong>
+                        <small>completed</small>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-details">
+
+                    <div class="progress-line">
+                        <div>
+                            <span>Today's goals</span>
+                            <strong id="todayProgressLabel">0 / 0</strong>
+                        </div>
+
+                        <div class="bar">
+                            <span id="todayProgressBar"></span>
+                        </div>
+                    </div>
+
+
+                    <div class="progress-line">
+                        <div>
+                            <span>Weekly goals</span>
+                            <strong id="weeklyProgressLabel">0 / 0</strong>
+                        </div>
+
+                        <div class="bar">
+                            <span id="weeklyProgressBar"></span>
+                        </div>
+                    </div>
+
+
+                    <div class="progress-line">
+                        <div>
+                            <span>GATE topics</span>
+                            <strong id="gateProgressLabel">0 / 0</strong>
+                        </div>
+
+                        <div class="bar">
+                            <span id="gateProgressBar"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+
+            <!-- Today's Goals -->
+            <section class="panel" id="today">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">DAILY PLAN</p>
+                        <h2>Today's Goals</h2>
+                    </div>
+
+                    <span class="pill">Daily</span>
+
+                </div>
+
+
+                <form id="todayForm" class="add-form">
+
+                    <input
+                        id="todayInput"
+                        placeholder="e.g. Revise Data Structures"
+                        required
+                    >
+
+                    <button>Add goal</button>
+
+                </form>
+
+
+                <ul class="item-list" id="todayList"></ul>
+
+                <p class="empty-state" id="todayEmpty">
+                    No goals yet. Add your first goal above.
+                </p>
+
+            </section>
+
+
+            <!-- Weekly Goals -->
+            <section class="panel" id="weekly">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">BIGGER PICTURE</p>
+                        <h2>Weekly Study Goals</h2>
+                    </div>
+
+                    <span class="pill">This week</span>
+
+                </div>
+
+
+                <form id="weeklyForm" class="add-form">
+
+                    <input
+                        id="weeklyInput"
+                        placeholder="e.g. Finish DBMS normalization"
+                        required
+                    >
+
+                    <button>Add goal</button>
+
+                </form>
+
+
+                <ul class="item-list" id="weeklyList"></ul>
+
+                <p class="empty-state" id="weeklyEmpty">
+                    Add goals you want to achieve this week.
+                </p>
+
+            </section>
+
+
+            <!-- Daily Study Hours -->
+            <section class="panel" id="study">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">TIME MANAGEMENT</p>
+                        <h2>Daily Study Hours</h2>
+                    </div>
+
+                    <span class="pill">Study log</span>
+
+                </div>
+
+
+                <form id="studyForm" class="stack-form">
+
+                    <label>
+                        Subject / activity
+
+                        <input
+                            id="studySubject"
+                            placeholder="e.g. GATE Discrete Mathematics"
+                            required
+                        >
+                    </label>
+
+
+                    <div class="form-row">
+
+                        <label>
+                            Hours
+
+                            <input
+                                id="studyHoursInput"
+                                type="number"
+                                min="0.25"
+                                max="24"
+                                step="0.25"
+                                placeholder="2"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            Date
+
+                            <input
+                                id="studyDate"
+                                type="date"
+                                required
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button>Log study time</button>
+
+                </form>
+
+
+                <div class="mini-summary">
+                    <strong id="weekStudyHours">0.0h</strong>
+                    <span>studied this week</span>
+                </div>
+
+
+                <ul class="item-list compact" id="studyList"></ul>
+
+                <p class="empty-state" id="studyEmpty">
+                    Your study sessions will appear here.
+                </p>
+
+            </section>
+
+
+            <!-- GATE Tracker -->
+            <section class="panel" id="gate">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">EXAM PREPARATION</p>
+                        <h2>GATE Preparation Tracker</h2>
+                    </div>
+
+                    <span class="pill">GATE CSE</span>
+
+                </div>
+
+
+                <form id="gateForm" class="add-form">
+
+                    <input
+                        id="gateInput"
+                        placeholder="Add subject or topic"
+                        required
+                    >
+
+                    <button>Add topic</button>
+
+                </form>
+
+
+                <ul class="item-list" id="gateList"></ul>
+
+                <p class="empty-state" id="gateEmpty">
+                    Add your GATE subjects or topics to track revision.
+                </p>
+
+            </section>
+
+
+            <!-- Assignment Tracker -->
+            <section class="panel full-width" id="assignments">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">DEADLINE MANAGEMENT</p>
+                        <h2>Assignment Deadline Tracker</h2>
+                    </div>
+
+                    <span class="pill">Assignments</span>
+
+                </div>
+
+
+                <form id="assignmentForm" class="assignment-form">
+
+                    <input
+                        id="assignmentName"
+                        placeholder="Assignment / project name"
+                        required
+                    >
+
+                    <input
+                        id="assignmentCourse"
+                        placeholder="Course / subject"
+                    >
+
+                    <input
+                        id="assignmentDue"
+                        type="date"
+                        required
+                    >
+
+                    <button>Add assignment</button>
+
+                </form>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Due date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="assignmentRows"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="empty-state" id="assignmentEmpty">
+                    No assignments added yet.
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <footer>
+            StudyFlow · Student Productivity Dashboard
+
+            <span>Your data is saved in this browser.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
