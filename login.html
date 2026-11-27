@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+<main class="auth-card">
+
+    <div class="auth-brand">
+        <span class="brand-mark">S</span>
+        <div>
+            <strong>StudyFlow</strong>
+            <small>Student workspace</small>
+        </div>
+    </div>
+
+    <h1 id="authTitle">Welcome back</h1>
+
+    <p class="auth-subtitle" id="authSubtitle">
+        Log in to continue to your study workspace.
+    </p>
+
+    <form class="auth-form" id="authForm">
+
+        <label>Email Address
+            <input id="authEmail" type="email"
+                   placeholder="you@example.com" required>
+        </label>
+
+        <label>Password
+            <input id="authPassword" type="password"
+                   placeholder="At least 6 characters"
+                   minlength="6" required>
+        </label>
+
+        <button class="auth-submit" id="authSubmit" type="submit">
+            Log in
+        </button>
+
+    </form>
+
+    <p class="auth-message" id="authMessage"></p>
+
+    <p class="auth-switch">
+        <span id="switchText">New to StudyFlow? </span>
+        <button id="switchButton" type="button">
+            Create account
+        </button>
+    </p>
+
+    <p class="auth-note">
+        Demo authentication: accounts are stored in this browser.
+    </p>
+
+</main>
+
+<script src="auth.js"></script>
+
+</body>
+</html>
